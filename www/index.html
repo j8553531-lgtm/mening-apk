@@ -7,30 +7,96 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="box">
-    <h1>PUBG UC Do‘kon</h1>
-    <p class="sub">Paketni tanlang va PUBG ID kiriting.</p>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">PUBG UC Do‘kon</div>
+        <div class="live"><span class="dot"></span> Onlayn • 5–15 daqiqa</div>
+      </div>
+      <button id="ordersBadgeBtn" class="pill-btn" type="button">
+        Zakaslarim <span id="ordersCount">0</span>
+      </button>
+    </header>
 
-    <label for="pubgId">PUBG ID</label>
-    <input id="pubgId" type="number" inputmode="numeric" placeholder="Masalan: 5123456789" />
+    <section class="hero">
+      <div class="hero-tag">Rasmiy ID orqali</div>
+      <h1>Tez va xavfsiz UC to‘ldirish</h1>
+      <p>Paketni tanlang, PUBG ID yozing va chekni ilovaning o‘zidan yuboring.</p>
+    </section>
 
-    <label>UC paketni tanlang</label>
-    <div id="packages" class="grid"></div>
+    <nav class="tabs" aria-label="Bo‘limlar">
+      <button class="tab active" data-tab="shop" type="button">Do‘kon</button>
+      <button class="tab" data-tab="pay" type="button">To‘lov &amp; Chek</button>
+      <button class="tab" data-tab="orders" type="button">Zakaslarim</button>
+    </nav>
 
-    <label for="note">Izoh (ixtiyoriy)</label>
-    <input id="note" type="text" placeholder="Masalan: Tezroq kerak" />
+    <!-- TAB 1: DO'KON -->
+    <main id="tab-shop" class="panel active">
+      <div class="card">
+        <label for="pubgId">PUBG ID</label>
+        <input id="pubgId" type="number" inputmode="numeric" placeholder="Masalan: 5123456789" />
 
-    <button id="orderBtn" type="button">Zakas berish</button>
-    <p id="msg" class="msg"></p>
+        <div class="row-head">
+          <label>UC paketni tanlang</label>
+          <span class="hint">ID bo‘yicha</span>
+        </div>
+        <div id="packages" class="grid"></div>
 
-    <div class="orders-head">
-      <h2>Zakaslarim</h2>
-      <button id="clearBtn" type="button" class="link-btn">Tozalash</button>
-    </div>
-    <div id="ordersList" class="orders-list"></div>
+        <label for="note">Izoh (ixtiyoriy)</label>
+        <input id="note" type="text" placeholder="Masalan: Royal Pass uchun" />
+
+        <button id="orderBtn" class="primary-btn" type="button">
+          Zakas yaratish va to‘lovga o‘tish
+        </button>
+        <p id="msg" class="msg"></p>
+      </div>
+    </main>
+
+    <!-- TAB 2: TO'LOV & CHEK -->
+    <section id="tab-pay" class="panel">
+      <div id="noActiveOrder" class="card muted-center">
+        Avval <b>Do‘kon</b> bo‘limida zakas yarating — shu yerda karta raqami va chek yuklash oynasi ochiladi.
+      </div>
+
+      <div id="payCard" class="card hidden">
+        <div class="pay-top">
+          <div>
+            <div class="small-label">Faol zakas</div>
+            <div id="payOrderTitle" class="pay-title">#0000 • 60 UC</div>
+          </div>
+          <div id="payAmount" class="amount">14 000 so‘m</div>
+        </div>
+
+        <div class="card-box">
+          <div class="small-label">Karta raqami (test / almashtiriladi)</div>
+          <div class="card-number-row">
+            <span id="cardNumber" class="card-number">8600 0000 0000 0000</span>
+            <button id="copyCardBtn" class="mini-btn" type="button">Nusxalash</button>
+          </div>
+          <div class="small-label mt8">Qabul qiluvchi: <b>UC Store Admin</b></div>
+        </div>
+
+        <label for="receiptInput">To‘lov cheki (JPG / PNG)</label>
+        <input id="receiptInput" type="file" accept="image/*" />
+        <img id="receiptPreview" class="receipt-preview hidden" alt="Chek namunasi" />
+
+        <button id="submitReceiptBtn" class="primary-btn" type="button">
+          Chekni biriktirish va yuborish
+        </button>
+        <p id="payMsg" class="msg"></p>
+      </div>
+    </section>
+
+    <!-- TAB 3: ZAKASLARIM -->
+    <section id="tab-orders" class="panel">
+      <div class="orders-toolbar">
+        <div class="small-label">Faqat shu qurilma zakaslari</div>
+        <button id="clearBtn" class="link-btn" type="button">Tozalash</button>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
   </div>
 
   <script src="app.js"></script>
 </body>
 </html>
-
