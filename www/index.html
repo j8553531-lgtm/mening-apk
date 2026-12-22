@@ -10,7 +10,7 @@
   <div id="introScreen" class="intro">
     <div class="intro-glow"></div>
     <div class="intro-content">
-      <div class="intro-badge">PARIS HD • OPEN WORLD</div>
+      <div class="intro-badge">PARIS HD • LANDSCAPE</div>
       <div class="intro-title">UZBEK VICE DAY</div>
       <div class="intro-sub">Traffic • Wanted • Night Club • Garage</div>
       <div class="loader">
@@ -21,27 +21,23 @@
   </div>
 
   <div class="app">
-    <div class="hud">
-      <div class="hud-box">💵 <b id="cash">$1500</b></div>
-      <div class="hud-box">🎯 <b id="missionTitle">Missiya 1</b></div>
-      <div class="hud-box">🔫 <b id="weaponName">Pistolet</b> (<b id="ammoText">∞ • HP:100</b>)</div>
-      <div class="hud-box">💣 <b id="minesCount">3</b></div>
+    <div class="top-bar">
+      <div class="hud">
+        <div class="hud-box">💵 <b id="cash">$1500</b></div>
+        <div class="hud-box">🎯 <b id="missionTitle">Missiya 1</b></div>
+        <div class="hud-box">🔫 <b id="weaponName">Pistolet</b> (<b id="ammoText">∞ • HP:100</b>)</div>
+        <div class="hud-box">💣 <b id="minesCount">3</b></div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnSwitchGun" type="button">🔫 Qurol</button>
+        <button id="btnGarage" type="button">🚗 Garaj</button>
+        <button id="btnMap" type="button">🗺️ Xarita</button>
+        <button id="btnSettings" type="button">⚙️ Nastroyka</button>
+      </div>
     </div>
 
-    <div class="stage">
-      <canvas id="game" width="440" height="520"></canvas>
-      <canvas id="radar" width="96" height="96" title="Katta xaritani ochish"></canvas>
-      <div id="toast" class="toast">Pistolet, AK va 3 ta Mina berildi!</div>
-    </div>
-
-    <div class="top-actions top-actions-4">
-      <button id="btnSwitchGun" type="button">🔫 Qurol</button>
-      <button id="btnGarage" type="button">🚗 Garaj</button>
-      <button id="btnMap" type="button">🗺️ Xarita</button>
-      <button id="btnSettings" type="button">⚙️ Nastroyka</button>
-    </div>
-
-    <div class="pad">
+    <div class="play-area">
       <div class="dpad">
         <button id="btnUp" type="button">▲</button>
         <div class="dpad-row">
@@ -51,11 +47,17 @@
         </div>
       </div>
 
+      <div class="stage">
+        <canvas id="game" width="760" height="420"></canvas>
+        <canvas id="radar" width="96" height="96" title="Katta xaritani ochish"></canvas>
+        <div id="toast" class="toast">Pistolet, AK va 3 ta Mina berildi!</div>
+      </div>
+
       <div class="combat">
         <button id="btnFire" type="button">🔥 Otish</button>
         <button id="btnMine" type="button">💣 Mina</button>
         <button id="btnCar" type="button">🚘 Min / Tush</button>
-        <button id="btnClub" type="button">🪩 Klub / Action</button>
+        <button id="btnClub" type="button">🪩 Klub</button>
       </div>
     </div>
   </div>
@@ -98,38 +100,15 @@
         <h2>Nastroyka</h2>
         <button id="closeSettings" type="button">✕</button>
       </div>
-
-      <div class="setting-row">
-        <span>Ovoz effektlari (SFX)</span>
-        <button id="toggleSound" type="button">Yoqilgan</button>
-      </div>
-
-      <div class="setting-row">
-        <span>Kamera titrashi</span>
-        <button id="toggleShake" type="button">Yoqilgan</button>
-      </div>
-
-      <div class="setting-row">
-        <span>Radar ko‘rinishi</span>
-        <button id="toggleRadar" type="button">Ko‘rinadi</button>
-      </div>
-
-      <div class="setting-row">
-        <span>Realistik soyalar (HD)</span>
-        <button id="toggleShadows" type="button">Yoqilgan</button>
-      </div>
-
+      <div class="setting-row"><span>Ovoz effektlari (SFX)</span><button id="toggleSound" type="button">Yoqilgan</button></div>
+      <div class="setting-row"><span>Kamera titrashi</span><button id="toggleShake" type="button">Yoqilgan</button></div>
+      <div class="setting-row"><span>Radar ko‘rinishi</span><button id="toggleRadar" type="button">Ko‘rinadi</button></div>
+      <div class="setting-row"><span>Realistik soyalar (HD)</span><button id="toggleShadows" type="button">Yoqilgan</button></div>
       <div class="setting-row col">
-        <div class="row-top">
-          <span>Boshqaruv sezgirligi</span>
-          <b id="sensVal">1.0x</b>
-        </div>
+        <div class="row-top"><span>Boshqaruv sezgirligi</span><b id="sensVal">1.0x</b></div>
         <input id="sensRange" type="range" min="0.7" max="1.5" step="0.1" value="1.0" />
       </div>
-
-      <button id="resetSaveBtn" class="danger-btn" type="button">
-        Progressni tozalash (Pul / Garaj)
-      </button>
+      <button id="resetSaveBtn" class="danger-btn" type="button">Progressni tozalash (Pul / Garaj)</button>
     </div>
   </div>
 
