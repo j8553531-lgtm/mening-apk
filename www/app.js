@@ -10,8 +10,8 @@ function fitHiDPI(c, context, w, h) {
   c.height = Math.round(h * dpr);
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-const VIEW_W = 440;
-const VIEW_H = 520;
+const VIEW_W = 760;
+const VIEW_H = 420;
 fitHiDPI(canvas, ctx, VIEW_W, VIEW_H);
 
 const WORLD_W = 2160;
