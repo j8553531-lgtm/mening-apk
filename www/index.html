@@ -1,19 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UC Dokon</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUBG UC Do‘kon</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="box">
+  <div class="box">
     <h1>PUBG UC Do‘kon</h1>
-    <p>UC buyurtma qilish va aloqa markazi.</p>
-    <a class="btn" href="https://t.me/YOUR_BOT_USERNAME?start=contact">Aloqa markazi</a>
-    <button id="btn" type="button">Tekshirish</button>
-    <p id="out"></p>
-  </main>
+    <p class="sub">Paketni tanlang va PUBG ID kiriting.</p>
+
+    <label for="pubgId">PUBG ID</label>
+    <input id="pubgId" type="number" inputmode="numeric" placeholder="Masalan: 5123456789" />
+
+    <label>UC paketni tanlang</label>
+    <div id="packages" class="grid"></div>
+
+    <label for="note">Izoh (ixtiyoriy)</label>
+    <input id="note" type="text" placeholder="Masalan: Tezroq kerak" />
+
+    <button id="orderBtn" type="button">Zakas berish</button>
+    <p id="msg" class="msg"></p>
+
+    <div class="orders-head">
+      <h2>Zakaslarim</h2>
+      <button id="clearBtn" type="button" class="link-btn">Tozalash</button>
+    </div>
+    <div id="ordersList" class="orders-list"></div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
+
