@@ -2,99 +2,135 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PUBG UC Do‘kon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Uzbek Vice Day</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="introScreen" class="intro">
+    <div class="intro-glow"></div>
+    <div class="intro-content">
+      <div class="intro-badge">PARIS HD • OPEN WORLD</div>
+      <div class="intro-title">UZBEK VICE DAY</div>
+      <div class="intro-sub">Traffic • Wanted • Night Club • Garage</div>
+      <div class="loader">
+        <div id="loaderBar" class="loader-bar"></div>
+      </div>
+      <button id="skipIntroBtn" class="skip-btn" type="button">O‘yinga kirish ▶</button>
+    </div>
+  </div>
+
   <div class="app">
-    <header class="topbar">
-      <div>
-        <div class="brand">PUBG UC Do‘kon</div>
-        <div class="live"><span class="dot"></span> Onlayn • 5–15 daqiqa</div>
+    <div class="hud">
+      <div class="hud-box">💵 <b id="cash">$1500</b></div>
+      <div class="hud-box">🎯 <b id="missionTitle">Missiya 1</b></div>
+      <div class="hud-box">🔫 <b id="weaponName">Pistolet</b> (<b id="ammoText">∞ • HP:100</b>)</div>
+      <div class="hud-box">💣 <b id="minesCount">3</b></div>
+    </div>
+
+    <div class="stage">
+      <canvas id="game" width="440" height="520"></canvas>
+      <canvas id="radar" width="96" height="96" title="Katta xaritani ochish"></canvas>
+      <div id="toast" class="toast">Pistolet, AK va 3 ta Mina berildi!</div>
+    </div>
+
+    <div class="top-actions top-actions-4">
+      <button id="btnSwitchGun" type="button">🔫 Qurol</button>
+      <button id="btnGarage" type="button">🚗 Garaj</button>
+      <button id="btnMap" type="button">🗺️ Xarita</button>
+      <button id="btnSettings" type="button">⚙️ Nastroyka</button>
+    </div>
+
+    <div class="pad">
+      <div class="dpad">
+        <button id="btnUp" type="button">▲</button>
+        <div class="dpad-row">
+          <button id="btnLeft" type="button">◀</button>
+          <button id="btnDown" type="button">▼</button>
+          <button id="btnRight" type="button">▶</button>
+        </div>
       </div>
-      <button id="ordersBadgeBtn" class="pill-btn" type="button">
-        Zakaslarim <span id="ordersCount">0</span>
+
+      <div class="combat">
+        <button id="btnFire" type="button">🔥 Otish</button>
+        <button id="btnMine" type="button">💣 Mina</button>
+        <button id="btnCar" type="button">🚘 Min / Tush</button>
+        <button id="btnClub" type="button">🪩 Klub / Action</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GARAJ & PERSONAJ MODAL -->
+  <div id="garageModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Garaj &amp; Personajlar</h2>
+        <button id="closeGarage" type="button">✕</button>
+      </div>
+      <div class="sub-head">Personaj tanlash</div>
+      <div id="charList" class="garage-list"></div>
+      <div class="sub-head" style="margin-top:12px;">Mashinalar</div>
+      <div id="garageList" class="garage-list"></div>
+    </div>
+  </div>
+
+  <!-- KATTA XARITA MODAL -->
+  <div id="mapModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Parij Xaritasi</h2>
+        <button id="closeMap" type="button">✕</button>
+      </div>
+      <canvas id="bigMap" width="360" height="360" class="big-map"></canvas>
+      <div class="map-legend">
+        <span><i class="lg-player"></i> Siz</span>
+        <span><i class="lg-mission"></i> Missiya (GPS)</span>
+        <span><i class="lg-club"></i> Night Club</span>
+        <span><i class="lg-police"></i> Politsiya</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NASTROYKA MODAL -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Nastroyka</h2>
+        <button id="closeSettings" type="button">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Ovoz effektlari (SFX)</span>
+        <button id="toggleSound" type="button">Yoqilgan</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Kamera titrashi</span>
+        <button id="toggleShake" type="button">Yoqilgan</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Radar ko‘rinishi</span>
+        <button id="toggleRadar" type="button">Ko‘rinadi</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Realistik soyalar (HD)</span>
+        <button id="toggleShadows" type="button">Yoqilgan</button>
+      </div>
+
+      <div class="setting-row col">
+        <div class="row-top">
+          <span>Boshqaruv sezgirligi</span>
+          <b id="sensVal">1.0x</b>
+        </div>
+        <input id="sensRange" type="range" min="0.7" max="1.5" step="0.1" value="1.0" />
+      </div>
+
+      <button id="resetSaveBtn" class="danger-btn" type="button">
+        Progressni tozalash (Pul / Garaj)
       </button>
-    </header>
-
-    <section class="hero">
-      <div class="hero-tag">Rasmiy ID orqali</div>
-      <h1>Tez va xavfsiz UC to‘ldirish</h1>
-      <p>Paketni tanlang, PUBG ID yozing va chekni ilovaning o‘zidan yuboring.</p>
-    </section>
-
-    <nav class="tabs" aria-label="Bo‘limlar">
-      <button class="tab active" data-tab="shop" type="button">Do‘kon</button>
-      <button class="tab" data-tab="pay" type="button">To‘lov &amp; Chek</button>
-      <button class="tab" data-tab="orders" type="button">Zakaslarim</button>
-    </nav>
-
-    <!-- TAB 1: DO'KON -->
-    <main id="tab-shop" class="panel active">
-      <div class="card">
-        <label for="pubgId">PUBG ID</label>
-        <input id="pubgId" type="number" inputmode="numeric" placeholder="Masalan: 5123456789" />
-
-        <div class="row-head">
-          <label>UC paketni tanlang</label>
-          <span class="hint">ID bo‘yicha</span>
-        </div>
-        <div id="packages" class="grid"></div>
-
-        <label for="note">Izoh (ixtiyoriy)</label>
-        <input id="note" type="text" placeholder="Masalan: Royal Pass uchun" />
-
-        <button id="orderBtn" class="primary-btn" type="button">
-          Zakas yaratish va to‘lovga o‘tish
-        </button>
-        <p id="msg" class="msg"></p>
-      </div>
-    </main>
-
-    <!-- TAB 2: TO'LOV & CHEK -->
-    <section id="tab-pay" class="panel">
-      <div id="noActiveOrder" class="card muted-center">
-        Avval <b>Do‘kon</b> bo‘limida zakas yarating — shu yerda karta raqami va chek yuklash oynasi ochiladi.
-      </div>
-
-      <div id="payCard" class="card hidden">
-        <div class="pay-top">
-          <div>
-            <div class="small-label">Faol zakas</div>
-            <div id="payOrderTitle" class="pay-title">#0000 • 60 UC</div>
-          </div>
-          <div id="payAmount" class="amount">14 000 so‘m</div>
-        </div>
-
-        <div class="card-box">
-          <div class="small-label">Karta raqami (test / almashtiriladi)</div>
-          <div class="card-number-row">
-            <span id="cardNumber" class="card-number">8600 0000 0000 0000</span>
-            <button id="copyCardBtn" class="mini-btn" type="button">Nusxalash</button>
-          </div>
-          <div class="small-label mt8">Qabul qiluvchi: <b>UC Store Admin</b></div>
-        </div>
-
-        <label for="receiptInput">To‘lov cheki (JPG / PNG)</label>
-        <input id="receiptInput" type="file" accept="image/*" />
-        <img id="receiptPreview" class="receipt-preview hidden" alt="Chek namunasi" />
-
-        <button id="submitReceiptBtn" class="primary-btn" type="button">
-          Chekni biriktirish va yuborish
-        </button>
-        <p id="payMsg" class="msg"></p>
-      </div>
-    </section>
-
-    <!-- TAB 3: ZAKASLARIM -->
-    <section id="tab-orders" class="panel">
-      <div class="orders-toolbar">
-        <div class="small-label">Faqat shu qurilma zakaslari</div>
-        <button id="clearBtn" class="link-btn" type="button">Tozalash</button>
-      </div>
-      <div id="ordersList" class="orders-list"></div>
-    </section>
+    </div>
   </div>
 
   <script src="app.js"></script>
